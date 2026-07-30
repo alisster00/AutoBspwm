@@ -1,3 +1,7 @@
+# Omitir la carga de gitstatus
+POWERLEVEL9K_DISABLE_GITSTATUS=true
+export POWERLEVEL9K_DISABLE_GITSTATUS
+
 # Fix the Java Problem
 export _JAVA_AWT_WM_NONREPARENTING=1
 
@@ -7,7 +11,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # Set up the prompt
-
 autoload -Uz promptinit
 promptinit
 prompt adam1

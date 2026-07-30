@@ -1,376 +1,113 @@
 #!/bin/bash
+set -e
+
+# colores para mensajes
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
 
 ruta=$(pwd)
 user=$(whoami)
 
-opciones()
-{
-    zenity --list --title="Selecciona una opción" --column="Elige una opción: " "$@"
+# función para mostrar mensajes con formato
+log() {
+    local color=$1
+    local message=$2
+    echo -e "${color}${message}${NC}"
 }
 
-Pacman_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Pacman/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Pacman/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Pacman/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Pacman/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Pacman/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Pacman/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Pacman/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Pacman/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-	sudo cp -v $ruta/cinn2.jpg ~/Wallpaper/
-    sudo cp -v $ruta/Themes/Pacman/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Pacman/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Pacman/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "Pacman theme instalado"
-    kill -9 -1
-}
-
-Parrot_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Parrot/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Parrot/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Parrot/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Parrot/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Parrot/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Parrot/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Parrot/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Parrot/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/Parrot/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Parrot/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Parrot/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "Parrot theme instalado"
-    kill -9 -1
-}
-
-S4vi_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/S4vi/.p10k.zsh
-	sudo chmod +x $ruta/Themes/S4vi/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/S4vi/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/S4vi/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/S4vi/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/S4vi/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/S4vi/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/S4vi/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/S4vi/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/S4vi/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/S4vi/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "S4vi theme instalado"
-    kill -9 -1
-}
-
-Cinnamoroll_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/cin/.p10k.zsh
-	sudo chmod +x $ruta/Themes/cin/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/cin/config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/cin/config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/cin/config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/cin/config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/cin/config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/cin/config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/cin/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/cin/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/cin/config/* ~/.config/
-	sudo cp -rv $ruta/cin2.jpg ~/Wallpaper/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
- 	#Install Font for cinnamoroll icons
-	mkdir ~/.fonts
-	sudo cp $ruta/fonts/fontello.ttf ~/.fonts/
-	fc-cache
-
-	#Move neofetch
-	sudo cp $ruta/cnn ~/.cnn 
-    rofi-theme-selector
-    echo "Cinnamoroll theme instalado"
-    kill -9 -1
-}
-
-Pink_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Pink/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Pink/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Pink/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Pink/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Pink/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Pink/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Pink/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Pink/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/Pink/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Pink/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Pink/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "Pink theme instalado"
-    kill -9 -1
-}
-
-ZLCube_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/ZLCube/.p10k.zsh
-	sudo chmod +x $ruta/Themes/ZLCube/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/ZLCube/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/ZLCube/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/ZLCube/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/ZLCube/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/ZLCube/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/ZLCube/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/ZLCube/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/ZLCube/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/ZLCube/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "ZLCube theme instalado"
-    kill -9 -1
-}
-
-Legion_theme()
-{
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Legion/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Legion/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Legion/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Legion/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Legion/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Legion/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Legion/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Legion/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot 
-	#Limpiamos viejos dot files
-	sudo rm -rf ~/.p10k.zsh
-	sudo rm -rf /root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
- 	sudo rm -rf ~/.config/kitty
-  	#sudo rm -rf ~/.config/neofetch
-   	sudo rm -rf ~/.config/wallpapers
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/Legion/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Legion/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Legion/config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "Legion theme instalado"
-    kill -9 -1
-}
-
-Kazerg_theme()
-{
-	
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Kazerg/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Kazerg/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Kazerg/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Kazerg/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Kazerg/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Kazerg/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Kazerg/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Kazerg/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot
-    sudo chmod +x /usr/local/bin/settarget
-    sudo chmod +x /usr/local/bin/kitty_start 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/Kazerg/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Kazerg/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Kazerg/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    echo "Kazerg theme instalado"
-    kill -9 -1
-}
-
-
-Zeneapp_theme()
-{
-	
-	#Damos permisos de ejecución 
-	sudo chmod +x $ruta/Themes/Zeneapp/.p10k.zsh
-	sudo chmod +x $ruta/Themes/Zeneapp/.p10k.zsh-root
-	sudo chmod +x $ruta/Themes/Zeneapp/Config/bspwm/bspwmrc 
-    sudo chmod +x $ruta/Themes/Zeneapp/Config/bspwm/scripts/bspwm_resize 
-    sudo chmod +x $ruta/Themes/Zeneapp/Config/bin/ethernet_status.sh
-    sudo chmod +x $ruta/Themes/Zeneapp/Config/bin/htb_status.sh 
-    sudo chmod +x $ruta/Themes/Zeneapp/Config/bin/htb_target.sh 
-    sudo chmod +x $ruta/Themes/Zeneapp/Config/polybar/launch.sh 
-    sudo chmod +x /usr/local/bin/whichSystem.py 
-    sudo chmod +x /usr/local/bin/screenshot
-    sudo chmod +x /usr/local/bin/settarget
-    sudo chmod +x /usr/local/bin/kitty_start 
-	#Limpiamos viejos dot files
-	sudo rm -rf	~/.p10k.zsh
-	sudo rm -rf	/root/.p10k.zsh
-	sudo rm -rf ~/.config/bspwm
-	sudo rm -rf ~/.config/bin
-	sudo rm -rf ~/.config/picom
-	sudo rm -rf ~/.config/polybar
-	sudo rm -rf ~/.config/rofi
-	sudo rm -rf ~/.config/Wallpaper
-	#Movemos los dot files
-    sudo cp -v $ruta/Themes/Zeneapp/.p10k.zsh ~/.p10k.zsh
-    sudo cp -v $ruta/Themes/Zeneapp/.p10k.zsh-root /root/.p10k.zsh
-    echo "p10k setup"
-	sudo cp -rv $ruta/Themes/Zeneapp/Config/* ~/.config/
-	sudo chown $user:$user ~/.config/bin/* 
-	echo "config setup"
-    rofi-theme-selector
-    sudo 
-    echo "Zeneapp theme instalado"
-    kill -9 -1
-}
-
-selected_option=$(opciones "Pacman" "Parrot" "S4vi" "Cinnamoroll" "Pink" "ZLCube" "Legion" "Kazerg" "Zeneapp")
-
-
-case "$selected_option" in
-    "Pacman")
-        Pacman_theme
-        ;;
-    "Legion")
-        Legion_theme
-        ;;
-    "Parrot")
-        Parrot_theme
-        ;;
-    "S4vi")
-        S4vi_theme
-        ;;
-    "Cinnamoroll")
-        Cinnamoroll_theme
-        ;;
-    "Pink")
-        Pink_theme
-        ;;
-	
-    "ZLCube")
-        ZLCube_theme
-        ;;
-
-    "Kazerg")
-	Kazerg_theme
-	;;
+# función genérica para aplicar un tema
+apply_theme() {
+    local theme="$1"
+    local theme_path="$ruta/Themes/$theme"
     
-    "Zeneapp")
-	Zeneapp_theme
-	;;
+    if [ ! -d "$theme_path" ]; then
+        log "$RED" "[x] Error: No se encuentra el tema '$theme' en $theme_path"
+        return 1
+    fi
 
+    log "$BLUE" "[+] Aplicando tema: $theme"
 
-    *)
-        echo "Selección inválida."
-        ;;
-esac
+    # eliminar configuraciones viejas (silenciosamente)
+    rm -rf ~/.p10k.zsh 2>/dev/null
+    rm -rf ~/.config/bspwm 2>/dev/null
+    rm -rf ~/.config/bin 2>/dev/null
+    rm -rf ~/.config/picom 2>/dev/null
+    rm -rf ~/.config/polybar 2>/dev/null
+    rm -rf ~/.config/rofi 2>/dev/null
+    rm -rf ~/.config/Wallpaper 2>/dev/null
+    rm -rf ~/.config/kitty 2>/dev/null
+
+    # copiar nuevos archivos (silenciosamente)
+    cp -v "$theme_path/.p10k.zsh" ~/.p10k.zsh 2>/dev/null
+    sudo cp -v "$theme_path/.p10k.zsh-root" /root/.p10k.zsh 2>/dev/null
+
+    # determinar directorio de configuración
+    if [ -d "$theme_path/Config" ]; then
+        config_dir="$theme_path/Config"
+    elif [ -d "$theme_path/config" ]; then
+        config_dir="$theme_path/config"
+    else
+        log "$YELLOW" "[!] No se encontró Config/ ni config/ en $theme_path"
+        config_dir=""
+    fi
+
+    if [ -n "$config_dir" ]; then
+        # copiar subdirectorios relevantes (silenciosamente)
+        for sub in bspwm bin picom polybar rofi kitty Wallpaper; do
+            if [ -d "$config_dir/$sub" ]; then
+                cp -rv "$config_dir/$sub" ~/.config/ 2>/dev/null
+            fi
+        done
+    fi
+
+    # cambiar propietario y permisos (silenciosamente)
+    if [ -d ~/.config/bin ]; then
+        chown -R "$user:$user" ~/.config/bin 2>/dev/null
+        chmod +x ~/.config/bin/*.sh 2>/dev/null || true
+    fi
+    chmod +x ~/.config/bspwm/bspwmrc 2>/dev/null || true
+    [ -f ~/.config/bspwm/scripts/bspwm_resize ] && chmod +x ~/.config/bspwm/scripts/bspwm_resize 2>/dev/null
+    [ -f ~/.config/polybar/launch.sh ] && chmod +x ~/.config/polybar/launch.sh 2>/dev/null
+
+    log "$GREEN" "[+] Tema $theme aplicado correctamente."
+}
+
+# verificar que zenity está instalado
+if ! command -v zenity &>/dev/null; then
+    log "$YELLOW" "[!] zenity no está instalado. Instalando..."
+    sudo apt install -y zenity > /dev/null 2>&1
+fi
+
+# seleccionar tema BSPWM
+log "$BLUE" "[+] Selecciona tu tema para BSPWM:"
+selected_theme=$(zenity --list \
+    --title="Selector de temas BSPWM" \
+    --column="Temas disponibles" \
+    "Pacman" "Parrot" "S4vi" "Cinnamoroll" "Pink" "ZLCube" "Legion" "Kazerg" "Zeneapp" \
+    --width=400 --height=400 2>/dev/null)
+
+if [ -z "$selected_theme" ]; then
+    log "$RED" "[x] No se seleccionó ningún tema. Saliendo..."
+    exit 0
+fi
+
+# aplicar el tema seleccionado
+apply_theme "$selected_theme"
+
+# seleccionar tema de Rofi
+log "$BLUE" "[+] Selecciona tu tema para Rofi:"
+
+# ejecutar rofi-theme-selector silenciosamente
+rofi-theme-selector 2>/dev/null >/dev/null || true
+
+# mensaje final
+log "$GREEN" "[+] Temas aplicados correctamente."
+log "$YELLOW" "[!] La sesión se cerrará en 5 segundos..."
+sleep 5
+
+# cerrar sesión para aplicar cambios
+log "$GREEN" "[+] Cerrando sesión..."
+pkill -KILL -u "$user"

@@ -1,7 +1,12 @@
-#! /bin/sh
+#!/bin/sh
 
-wmname LG3D &
-vmware-user-suid-wrapper &
+# RESOLUCION + KEYBOARD + CLIPBOARD
+# wmname LG3D &
+# vmware-user-suid-wrapper &
+xrandr --output Virtual-1 --mode 1920x1080 &
+
+spice-vdagent &
+setxkbmap latam &
 
 pgrep -x sxhkd > /dev/null || sxhkd &
 
@@ -37,9 +42,6 @@ bspc config gapless_monocle true
 bspc config paddingless_monocle true
 bspc config single_monocle false
 bspc config focus_follows_pointer true
-
-# RESOLUCION ARANDR
-
 
 # WALLPAPER
 feh --bg-fill ~/.config/Wallpaper/a.png
