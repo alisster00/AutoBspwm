@@ -1,25 +1,39 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
-## Add this to your wm startup file.
+# Terminar instancias existentes
+pkill polybar 2>/dev/null
+while pgrep -u $UID -x polybar >/dev/null 2>&1; do
+    sleep 0.5
+done
 
-# Terminate already running bar instances
-killall -q polybar
+# Detectar monitores (si hay múltiples)
+if type "xrandr" > /dev/null 2>&1; then
+    MONITORS=$(xrandr --query | grep " connected" | cut -d" " -f1)
+    for m in $MONITORS; do
+        export MONITOR=$m
+        
+        # Barras inferiores (current.ini)
+        polybar log -c ~/.config/polybar/current.ini &
+        polybar secondary -c ~/.config/polybar/current.ini &
+        polybar terciary -c ~/.config/polybar/current.ini &
+        polybar quaternary -c ~/.config/polybar/current.ini &
+        polybar quinary -c ~/.config/polybar/current.ini &
+        polybar top -c ~/.config/polybar/current.ini &
+        polybar primary -c ~/.config/polybar/current.ini &
+        
+        # Barra de workspaces (workspace.ini)
+        polybar primary -c ~/.config/polybar/workspace.ini &
+    done
+else
+    # Fallback: sin xrandr
+    polybar log -c ~/.config/polybar/current.ini &
+    polybar secondary -c ~/.config/polybar/current.ini &
+    polybar terciary -c ~/.config/polybar/current.ini &
+    polybar quaternary -c ~/.config/polybar/current.ini &
+    polybar quinary -c ~/.config/polybar/current.ini &
+    polybar top -c ~/.config/polybar/current.ini &
+    polybar primary -c ~/.config/polybar/current.ini &
+    polybar primary -c ~/.config/polybar/workspace.ini &
+fi
 
-## Wait until the processes have been shut down
-while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
-
-## Launch
-
-## Left bar
-polybar log -c ~/.config/polybar/current.ini &
-polybar secondary -c ~/.config/polybar/current.ini &
-polybar terciary -c ~/.config/polybar/current.ini &
-polybar quaternary -c ~/.config/polybar/current.ini &
-polybar quinary -c ~/.config/polybar/current.ini &
-
-## Right bar
-polybar top -c ~/.config/polybar/current.ini &
-polybar primary -c ~/.config/polybar/current.ini &
-
-## Center bar
-polybar primary -c ~/.config/polybar/workspace.ini &
+echo "[+] Polybar iniciado"
